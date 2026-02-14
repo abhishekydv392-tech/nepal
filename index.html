@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff6a88, #ff99ac);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  margin-top: 20px;
+  font-size: 2.2em;
+}
+
+h2 {
+  font-weight: normal;
+}
+
+.slideshow img {
+  width: 100%;
+  border-radius: 15px;
+  display: none;
+  margin-top: 20px;
+}
+
+.letter {
+  background: rgba(255,255,255,0.15);
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 25px;
+  line-height: 1.6;
+}
+
+.proposal {
+  margin-top: 30px;
+  font-size: 1.4em;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 22px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+footer {
+  margin: 30px 0 10px;
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Valentine’s Day ❤️</h1>
+  <h2> Babe 💕</h2>
+
+
+<audio id="bgMusic" loop>
+  <source src="C:\Users\ABHISHEK\Downloads\Tu-Hain-Toh-Main-Hoon.mp3" type="audio/mpeg">
+</audio>
+
+<button id="playBtn" onclick="playMusic()" style="
+  margin-top:15px;
+  padding:12px 25px;
+  border-radius:25px;
+  border:none;
+  background:#ff2d55;
+  color:white;
+  font-size:16px;">
+  ▶️ Play Music ❤️
+</button>
+
+<script>
+function playMusic() {
+  const music = document.getElementById("bgMusic");
+  music.play().then(() => {
+    document.getElementById("playBtn").style.display = "none";
+  }).catch(err => {
+    alert("Tap again to play music ❤️");
+  });
+}
+</script>
+
+
+
+  <div class="slideshow">
+    <img src="photo1.jpeg">
+    <img src="photo2.jpeg">
+  </div>
+
+  <div class="letter">
+    <h3>💌 Mine alka ji</h3>
+    <p>
+      My love,<br><br>
+      Every moment with you feels special.
+      Your smile is my favorite sight,
+      and your happiness means everything to me.
+      <br><br>
+      You are my comfort, my strength,
+      and my most beautiful blessing.
+      I promise to care for you,
+      support you, and love you endlessly.
+      <br><br>
+      Forever and always ❤️
+      
+      <br><br>
+          Abhishek❤️ Alka
+    </p>
+  </div>
+
+  <div class="proposal">
+    💍 Will you be my Valentine? 💖
+  </div>
+
+  <footer>
+    Made by Avi 
+  </footer>
+</div>
+
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slideshow img");
+
+function showSlides() {
+  slides.forEach(img => img.style.display = "none");
+  slideIndex = (slideIndex + 1) % slides.length;
+  slides[slideIndex].style.display = "block";
+}
+setInterval(showSlides, 2500);
+showSlides();
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
